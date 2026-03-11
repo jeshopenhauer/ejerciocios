@@ -1,0 +1,119 @@
+\documentclass[10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{} 
+
+\begin{document}
+
+
+
+\begin{frame}{Ejercio de clase}
+
+
+\centering
+\includegraphics[width=\textwidth]{ejer1.png} 
+
+\medskip
+
+
+\medskip
+
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ $L$ & $A$ & $E$ & $\nu$ & $b$ & $F_x$ \\ \hline
+ 100 mm & 1 mm$^2$ & 210 GPa & 0.3 & 100 N/mm & 100 N \\ \hline
+\end{tabular}
+
+
+\end{frame}
+
+
+
+\begin{frame}{\small{1. Determinar el desplazamiento analíticamente.}} {Derivación de la ODE}
+\[\mathbf{u}(\mathbf{r})=u_x(x,y,z)\,\hat{x}+u_y(\mathbf{r})\,\hat{y}+u_z(\mathbf{r})\,\hat{z} \;\longrightarrow\; u_y=u_z=0,\; u_x=u_x(x)\]
+\[\overline{\sigma}=\sigma_{xx}\,\hat{x}\otimes\hat{x}, \qquad\overline{\epsilon}=\frac{\partial u_x}{\partial x}\,\hat{x}\otimes\hat{x}, \quad \sigma_{xx}=E\epsilon_{xx}=E\frac{\partial u_x}{\partial x}\]
+\[\Pi[u]=U[u]-V[u],\qquad U=\int_{\tau} \frac{1}{2} \overline{\sigma} : \overline{\epsilon}\;d\tau, \qquad V=\int_{\tau} \mathbf{F}\cdot \mathbf{u} d\tau \; + \; \int_{\partial \tau}  \mathbf{t}\cdot \mathbf{u} dS\]
+\[U=\int_{\tau}\frac{1}{2}\sigma_{xx}\epsilon_{xx}\,d\tau=\int_{0}^{L}\frac{E}{2}\left(\frac{\partial u_x}{\partial x}\right)^{\!2} A\,dx=\frac{EA}{2}\int_{0}^L \left(\frac{du}{dx}\right)^{\!2} dx\]
+\[\int_{\tau} \mathbf{F}\cdot\mathbf{u}\,d\tau = \int_{0}^{L} F_x(x)\,u_x(x)\,A\,dx = F_x A\int_{0}^{L} \,u(x)\,dx\]
+\[\int_{\partial \tau} \mathbf{t}\cdot \mathbf{u} dS = t_x\,u(L)\,A = F_x u(L), \qquad u(0)=0\]
+
+% name=solucion_corregida.tex
+
+\textbf{Funcional de energía total:}
+\[\Pi[u]=\frac{EA}{2}\int_{0}^L \left(\frac{du}{dx}\right)^{\!2} dx - bA \int_{0}^{L} u(x)\,dx - F\,u(L)\]
+
+\end{frame}
+
+\begin{frame}
+\textbf{Lagrangiano (densidad por unidad de longitud):}
+\[\mathcal{L}=\frac{EA}{2} \left(\frac{du}{dx}\right)^{\!2}  - bA \, u(x)= \frac{A}{2}\overline{\sigma}:\overline{\epsilon}-A\,\mathbf{F}\cdot \mathbf{u}\]
+
+donde $b$ es carga distribuida (N/mm) y $F$ es fuerza puntual (N).
+
+\textbf{Principio variacional:}
+\[u=\tilde{u}+\epsilon \mu(x), \quad \mu(0)=0, \;  \rightarrow \; \frac{d\Pi[\tilde{u}(\epsilon)]}{d\epsilon}\Big|_{\epsilon=0}=0 \]
+\[\frac{d\Pi[\tilde{u}(\epsilon)]}{d\epsilon}\Big|_{\epsilon=0}=0 \, \Leftrightarrow \; \frac{d}{dx}\left(\frac{\partial \mathcal{L}}{\partial u'}\right)-\frac{\partial \mathcal{L}}{\partial u}  =0 \]
+
+donde $u'=du/dx$.
+
+\centering
+\includegraphics[width=\textwidth]{ejer1.1.png} 
+
+\end{frame}
+
+\begin{frame}{Solución analítica paso a paso}
+
+\medskip
+
+\textbf{Ecuación de Euler-Lagrange:}
+\[\frac{d}{dx}\left(EA\frac{du}{dx}\right) + bA = 0 \quad \text{en } 0\leq x \leq L\]
+
+\textbf{Condiciones de contorno:}
+\[u(0) = 0, \qquad EA\frac{du}{dx}\Big|_{x=L} = F \]
+
+Como $EA=$ const:
+\[EA\frac{d^2u}{dx^2} + bA = 0 \quad\Rightarrow\quad \frac{d^2u}{dx^2} = -\frac{b}{E}\]
+
+\textbf{Primera integración:}
+\[\frac{du}{dx} = -\frac{b}{E}x + C_1\]
+
+\end{frame}
+
+\begin{frame}{Solución analítica (continuación)}
+\medskip
+\textbf{Aplicando  la condición natural } $x=L$:
+\[EA\frac{du}{dx}\Big|_{x=L} = F \quad\Rightarrow\quad EA\left(-\frac{b}{E}L + C_1\right) = F\]
+\[-bAL + EAC_1 = F \quad\Rightarrow\quad C_1 = \frac{F + bAL}{EA}\]
+
+\textbf{Sustituyendo } $C_1$:
+\[\frac{du}{dx} = -\frac{b}{E}x + \frac{F + bAL}{EA} = \frac{F + bA(L-x)}{EA}\]
+
+\textbf{Segunda integración:}
+\[u(x) = \frac{Fx + bA\left(Lx - \frac{x^2}{2}\right)}{EA} + C_2\]
+
+\textbf{Aplicando condición esencial } $u(0)=0$:$C_2 = 0$
+
+\textbf{Solución final:}
+\[\boxed{u(x) = \frac{(F+bAL)x - \frac{bA}{2}x^2}{EA}}\]
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
